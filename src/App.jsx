@@ -20,36 +20,123 @@ const defaultProfile = {
 const sampleScholarships = [
   {
     id: 1,
-    name: "Future Tech Leaders Scholarship",
-    org: "National STEM Foundation",
-    amount: "$5,000",
-    deadline: "2026-06-15",
-    prompt: "Describe a time you used technology to solve a real-world problem. What did you learn from the experience?",
-    wordLimit: 500,
-    fit: 95,
-    source: "sample"
+    name: "There's Space for Everyone Scholarship",
+    org: "Space for Everyone Foundation",
+    amount: "$3,000",
+    deadline: "2026-05-31",
+    prompt: "How have you exhibited a commitment to diversity, equity, inclusion, or social justice through work, service, or other extracurricular activities, and how will your education help you continue this commitment during college and beyond?",
+    wordLimit: 600,
+    fit: null,
+    source: "real",
+    url: "https://www.fastweb.com/college-scholarships/articles/top-scholarships-for-2026"
   },
   {
     id: 2,
-    name: "Community Impact Award",
-    org: "Midwest Community Foundation",
-    amount: "$2,500",
-    deadline: "2026-07-01",
-    prompt: "How have you contributed to your community, and how will your education help you continue that impact?",
-    wordLimit: 400,
-    fit: 82,
-    source: "sample"
+    name: "Space to Succeed Scholarship",
+    org: "Space to Succeed",
+    amount: "$5,000",
+    deadline: "2026-05-31",
+    prompt: "Demonstrate your commitment to your local community and explain how your education will help you continue and expand this impact.",
+    wordLimit: 500,
+    fit: null,
+    source: "real",
+    url: "https://www.fastweb.com/college-scholarships/articles/scholarships-for-college-students"
   },
   {
     id: 3,
-    name: "First-Generation Excellence Grant",
-    org: "College Success Alliance",
+    name: "Altruism + All Good Deeds Scholarship",
+    org: "All Good Deeds",
+    amount: "$1,000",
+    deadline: "2026-05-31",
+    prompt: "Describe your commitment to volunteering and making a difference in your community. How has this shaped who you are as a student and person?",
+    wordLimit: 500,
+    fit: null,
+    source: "real",
+    url: "https://www.fastweb.com/college-scholarships/articles/scholarships-for-college-students"
+  },
+  {
+    id: 4,
+    name: "CollegeIQ Scholarship",
+    org: "CollegeIQ",
     amount: "$3,000",
-    deadline: "2026-06-30",
-    prompt: "Share a challenge you've overcome in your academic journey. What strengths did you discover about yourself?",
+    deadline: "2026-05-31",
+    prompt: "Tell us about yourself, your academic goals, and how this scholarship will help you achieve them.",
+    wordLimit: 500,
+    fit: null,
+    source: "real",
+    url: "https://www.fastweb.com/college-scholarships/articles/scholarships-for-college-students"
+  },
+  {
+    id: 5,
+    name: "Rover College Scholarship",
+    org: "Rover.com",
+    amount: "$2,500",
+    deadline: "2026-05-01",
+    prompt: "How did growing up with a pet in your life (could be a friend's or family member's) impact the person you are today?",
     wordLimit: 450,
-    fit: 88,
-    source: "sample"
+    fit: null,
+    source: "real",
+    url: "https://www.fastweb.com/college-scholarships/articles/essay-scholarships"
+  },
+  {
+    id: 6,
+    name: "Signs.inc Scholarship",
+    org: "Signs.inc",
+    amount: "$1,000",
+    deadline: "2026-04-30",
+    prompt: "How does signage influence the way we experience spaces — from businesses and schools to cities and communities? Or: The future of signage: How will technology and design shape visual communication in the next decade?",
+    wordLimit: 300,
+    fit: null,
+    source: "real",
+    url: "https://www.fastweb.com/college-scholarships/articles/essay-scholarships"
+  },
+  {
+    id: 7,
+    name: "Minecraft Scholarship",
+    org: "Apex Hosting",
+    amount: "$2,000",
+    deadline: "2026-07-31",
+    prompt: "Share your opinion on how Minecraft can be a positive influence on education and career development.",
+    wordLimit: 500,
+    fit: null,
+    source: "real",
+    url: "https://www.fastweb.com/college-scholarships/articles/essay-scholarships"
+  },
+  {
+    id: 8,
+    name: "Financial Goals Scholarship",
+    org: "Financial Goals Foundation",
+    amount: "$2,000",
+    deadline: "2026-12-31",
+    prompt: "Write an essay on a topic related to personal finance — budgeting, saving, investing, or financial literacy — and how it applies to your life as a student.",
+    wordLimit: 500,
+    fit: null,
+    source: "real",
+    url: "https://www.fastweb.com/college-scholarships/articles/essay-scholarships"
+  },
+  {
+    id: 9,
+    name: "Naval Intelligence Essay Contest",
+    org: "Naval Intelligence Professionals",
+    amount: "$5,000",
+    deadline: "2026-07-31",
+    prompt: "Propose a course for naval intelligence to adapt, inform, and shape the Navy and nation in an era of great power competition.",
+    wordLimit: 750,
+    fit: null,
+    source: "real",
+    url: "https://www.scholarships.com/financial-aid/college-scholarships/scholarships-by-type/essay-scholarships"
+  },
+  {
+    id: 10,
+    name: "We The Future Contest",
+    org: "We The Future",
+    amount: "$1,000",
+    deadline: "2026-05-31",
+    prompt: "As a young person, what does the future look like to you, and what role will you play in shaping it?",
+    wordLimit: 500,
+    fit: null,
+    source: "real",
+    url: "https://www.fastweb.com/college-scholarships/articles/top-scholarships-for-2026"
   }
 ];
 
@@ -121,7 +208,7 @@ export default function ScholarshipAgent() {
   const [formError, setFormError] = useState("");
   const [deleteConfirm, setDeleteConfirm] = useState(null);
   const [copiedId, setCopiedId] = useState(null);
-  const [sortBy, setSortBy] = useState("fit");
+  const [sortBy, setSortBy] = useState("deadline");
 
   useEffect(() => {
     try { localStorage.setItem("sa_scholarships", JSON.stringify(scholarships)); } catch {}
@@ -256,7 +343,6 @@ Make it personal, specific, and compelling. Aim for exactly ${scholarship.wordLi
   return (
     <div style={{ minHeight: "100vh", background: "#0a0a0f", fontFamily: "'Georgia', serif", color: "#e8e4d9" }}>
 
-      {/* Header */}
       <div style={{ borderBottom: "1px solid #1e1e2e", padding: "18px 32px", display: "flex", alignItems: "center", justifyContent: "space-between", background: "#0d0d16" }}>
         <div>
           <div style={{ fontSize: "22px", fontWeight: "700", letterSpacing: "-0.5px", color: "#f0ebe0" }}>
@@ -293,7 +379,6 @@ Make it personal, specific, and compelling. Aim for exactly ${scholarship.wordLi
 
       <div style={{ padding: "28px 32px", maxWidth: "920px", margin: "0 auto" }}>
 
-        {/* SCHOLARSHIPS TAB */}
         {activeTab === "scholarships" && (
           <div>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "20px" }}>
@@ -303,9 +388,9 @@ Make it personal, specific, and compelling. Aim for exactly ${scholarship.wordLi
               </div>
               <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
                 <select value={sortBy} onChange={e => setSortBy(e.target.value)} style={{ ...inputStyle, width: "auto", padding: "7px 12px", fontSize: "12px", color: "#888" }}>
-                  <option value="fit">Sort: Best Fit</option>
-                  <option value="amount">Sort: Amount</option>
                   <option value="deadline">Sort: Deadline</option>
+                  <option value="amount">Sort: Amount</option>
+                  <option value="fit">Sort: Best Fit</option>
                 </select>
                 <button onClick={() => setShowAddForm(!showAddForm)} style={{
                   padding: "8px 16px", borderRadius: "8px", border: "none",
@@ -386,6 +471,9 @@ Make it personal, specific, and compelling. Aim for exactly ${scholarship.wordLi
                         {s.source === "manual" && (
                           <span style={{ fontSize: "10px", color: "#7c6af7", background: "#7c6af720", padding: "2px 7px", borderRadius: "10px" }}>manual</span>
                         )}
+                        {s.source === "real" && (
+                          <span style={{ fontSize: "10px", color: "#4ade80", background: "#4ade8015", padding: "2px 7px", borderRadius: "10px" }}>real</span>
+                        )}
                       </div>
                       <div style={{ fontSize: "12px", color: "#555", marginTop: "2px" }}>{s.org}</div>
                       <div style={{ fontSize: "12px", color: "#666", marginTop: "7px", fontStyle: "italic", lineHeight: "1.5", overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>
@@ -429,7 +517,6 @@ Make it personal, specific, and compelling. Aim for exactly ${scholarship.wordLi
           </div>
         )}
 
-        {/* REVIEW TAB */}
         {activeTab === "review" && (
           <div>
             <div style={{ marginBottom: "22px" }}>
@@ -501,7 +588,6 @@ Make it personal, specific, and compelling. Aim for exactly ${scholarship.wordLi
           </div>
         )}
 
-        {/* PROFILE TAB */}
         {activeTab === "profile" && (
           <div>
             <div style={{ marginBottom: "22px" }}>
@@ -554,7 +640,6 @@ Make it personal, specific, and compelling. Aim for exactly ${scholarship.wordLi
           </div>
         )}
 
-        {/* APPROVED TAB */}
         {activeTab === "approved" && (
           <div>
             <div style={{ marginBottom: "22px" }}>
